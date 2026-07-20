@@ -42,7 +42,7 @@ export default function Hero() {
   }, [showCursor]);
 
   // Particles
-  const particles = [...Array(25)].map((_, i) => ({
+  const particles = [...Array(30)].map((_, i) => ({
     id: i,
     x: Math.random() * 100,
     y: Math.random() * 100,
@@ -80,33 +80,25 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#151515]/60 via-transparent to-[#151515]/90"></div>
       </div>
 
-      {/* ===== SMOKE WISPS ===== */}
-      {smokeWisps.map((wisp) => (
-        <motion.div
-          key={`smoke-${wisp.id}`}
-          className="absolute bottom-0 z-[1] pointer-events-none"
-          style={{
-            left: `${wisp.x}%`,
-            width: `${wisp.size}px`,
-            height: `${wisp.size}px`,
-            background:
-              "radial-gradient(ellipse, rgba(210,163,90,0.06) 0%, transparent 70%)",
-            borderRadius: "50%",
-          }}
-          animate={{
-            y: [0, -300],
-            x: [0, (Math.random() - 0.5) * 80],
-            opacity: [0, 0.4, 0],
-            scale: [0.8, 1.5, 2],
-          }}
-          transition={{
-            duration: wisp.duration,
-            repeat: Infinity,
-            delay: wisp.delay,
-            ease: "easeOut",
-          }}
-        ></motion.div>
-      ))}
+      {/* ===== VIGNETTE ===== */}
+      <div
+        className="absolute inset-0 z-[1] pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, transparent 50%, rgba(21,21,21,0.7) 100%)",
+        }}
+      ></div>
+
+      {/* ===== DRAMATIC FLASH ===== */}
+      <motion.div
+        className="absolute inset-0 bg-[#D2A35A] z-[3] pointer-events-none"
+        animate={{ opacity: [0, 0, 0.12, 0, 0, 0, 0.06, 0] }}
+        transition={{
+          duration: 8,
+          repeat: Infinity,
+          times: [0, 0.1, 0.12, 0.15, 0.5, 0.7, 0.72, 1],
+        }}
+      ></motion.div>
 
       {/* ===== GOLDEN STREAKS ===== */}
       {[...Array(3)].map((_, i) => (
@@ -134,6 +126,70 @@ export default function Hero() {
         ></motion.div>
       ))}
 
+      {/* ===== GOLD SMOKE WISPS ===== */}
+      {smokeWisps.map((wisp) => (
+        <motion.div
+          key={`smoke-${wisp.id}`}
+          className="absolute bottom-0 z-[1] pointer-events-none"
+          style={{
+            left: `${wisp.x}%`,
+            width: `${wisp.size}px`,
+            height: `${wisp.size}px`,
+            background:
+              "radial-gradient(ellipse, rgba(210,163,90,0.06) 0%, transparent 70%)",
+            borderRadius: "50%",
+          }}
+          animate={{
+            y: [0, -300],
+            x: [0, (Math.random() - 0.5) * 80],
+            opacity: [0, 0.4, 0],
+            scale: [0.8, 1.5, 2],
+          }}
+          transition={{
+            duration: wisp.duration,
+            repeat: Infinity,
+            delay: wisp.delay,
+            ease: "easeOut",
+          }}
+        ></motion.div>
+      ))}
+
+      {/* ===== CRIMSON SMOKE WISPS ===== */}
+      {[...Array(5)].map((_, i) => (
+        <motion.div
+          key={`crimson-smoke-${i}`}
+          className="absolute bottom-0 z-[1] pointer-events-none"
+          style={{
+            left: `${20 + i * 18}%`,
+            width: `${120 + Math.random() * 180}px`,
+            height: `${120 + Math.random() * 180}px`,
+            background:
+              "radial-gradient(ellipse, rgba(139,30,45,0.08) 0%, transparent 70%)",
+            borderRadius: "50%",
+          }}
+          animate={{
+            y: [0, -200],
+            x: [0, (Math.random() - 0.5) * 60],
+            opacity: [0, 0.3, 0],
+            scale: [0.6, 1.3, 1.8],
+          }}
+          transition={{
+            duration: 12 + i * 3,
+            repeat: Infinity,
+            delay: i * 3,
+            ease: "easeOut",
+          }}
+        ></motion.div>
+      ))}
+
+      {/* ===== DECORATIVE QUOTE MARKS ===== */}
+      <div className="absolute top-16 left-8 text-[180px] font-cormorant text-[#D2A35A]/4 leading-none select-none pointer-events-none z-[1]">
+        "
+      </div>
+      <div className="absolute bottom-10 right-8 text-[180px] font-cormorant text-[#8B1E2D]/3 leading-none select-none pointer-events-none z-[1]">
+        "
+      </div>
+
       {/* Subtle texture */}
       <div
         className="absolute inset-0 opacity-[0.02] pointer-events-none z-[1]"
@@ -150,6 +206,13 @@ export default function Hero() {
         className="absolute bottom-1/4 left-1/4 w-80 h-80 bg-[#8B1E2D]/5 rounded-full blur-3xl pointer-events-none z-[1] animate-pulse-glow"
         style={{ animationDelay: "1.5s" }}
       ></div>
+
+      {/* Pulsing crimson glow behind book */}
+      <motion.div
+        animate={{ scale: [1, 1.2, 1], opacity: [0.2, 0.5, 0.2] }}
+        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute top-1/3 right-1/4 w-72 h-72 bg-[#8B1E2D]/10 rounded-full blur-3xl pointer-events-none z-[1]"
+      ></motion.div>
 
       {/* Floating particles */}
       {particles.map((p) => (
@@ -203,13 +266,18 @@ export default function Hero() {
               Erotic Thriller
             </motion.div>
 
+            {/* Title with text reveal */}
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.8 }}
-              className="text-5xl md:text-6xl lg:text-7xl font-cormorant text-white mb-3 leading-tight tracking-tight font-bold drop-shadow-lg"
+              initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0)" }}
+              transition={{ delay: 0.4, duration: 1, ease: "easeOut" }}
+              className="text-5xl md:text-6xl lg:text-7xl font-cormorant mb-3 leading-tight tracking-tight font-bold drop-shadow-lg"
             >
-              {book.title}
+              <span className="text-[#D2A35A]">A Momentary</span>
+              <br />
+              <span className="text-white">Lapse of</span>
+              <br />
+              <span className="text-[#8B1E2D]">Reason</span>
             </motion.h1>
 
             {/* Typewriter Pen Name */}
@@ -238,11 +306,12 @@ export default function Hero() {
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer"></div>
             </motion.div>
 
+            {/* Enhanced Quote */}
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.9, duration: 0.8 }}
-              className="text-base text-[#E5E5E5]/60 font-inter leading-relaxed mb-4 max-w-lg border-l-2 border-[#8B1E2D]/30 pl-6"
+              className="text-base text-[#E5E5E5]/70 font-inter leading-relaxed mb-4 max-w-lg border-l-2 border-[#8B1E2D]/50 pl-6 py-3 bg-[#8B1E2D]/5 rounded-r-lg"
             >
               "{authorInfo.heroSubquote}"
             </motion.p>
@@ -337,32 +406,6 @@ export default function Hero() {
           </motion.div>
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10"
-      >
-        <span className="text-[#E5E5E5]/20 text-[9px] font-inter tracking-[0.3em] uppercase">
-          Scroll
-        </span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        >
-          <svg
-            className="w-4 h-4 text-[#E5E5E5]/20"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.5}
-            viewBox="0 0 24 24"
-          >
-            <path strokeLinecap="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          </svg>
-        </motion.div>
-      </motion.div>
     </section>
   );
 }
